@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>xemi vibe</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+ 
+<div class="container">
+<div class="profile"></div>
+<div class="name">x e m i</div>
+<div class="equalizer">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    
+    
+</div>
+<div class="subtitle"> pre-premiere - click anywhere</div>
+
+<div class="music-player">
+
+<audio id="audio" loop>
+    <source src="untitled.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="links">
+
+<a href="https://open.spotify.com/artist/3awx5FgQhYQhIkiYpQmy2Z?si=n2nOdN2fQSm426Z7hWBg6w" class="link">
+<i class="fa-brands fa-spotify"></i> spotify
+</a>
+<a href="https://www.instagram.com/gm0v3m3nt/" class="link">
+<i class="fa-brands fa-instagram"></i> instagram
+</a>
+<a href="https://youtube.com/@ggarage2005?si=ugUhmPBKcK0KAAH9" class="link">
+<i class="fa-brands fa-youtube"></i> youtube
+</a>
+<a href="https://www.tiktok.com/@garaz_mordo?is_from_webapp=1&sender_device=pc" class="link">
+<i class="fa-brands fa-tiktok"></i> tiktok
+</a>
+<a href="https://music.apple.com/pl/artist/xemi/1881580378?l=pl" class="link">
+<i class="fa-brands fa-apple"></i> Music
+</a>
+<a href="https://soundcloud.com/ggarage2005?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" class="link">
+<i class="fa-brands fa-soundcloud"></i> Soundcloud
+</a>
+
+</div>
+
+<div class="footer">
+thank you for listening 
+</div>
+<div class="footer1">
+ Xemi x ditmouth - G FAITH   
+</div>
+<div class="star">✦</div>
+</div>
+
+<div class="mini-player" onclick="toggleMusic()"> 
+    <i id="icon" class="fa-solid fa-play"></i>
+</div>
+
+<script>
+        const audio = document.getElementById("audio");
+        const icon = document.getElementById("icon");
+
+        let started = false;
+
+        window.addEventListener("click", () => {
+            if (!started) {
+                started = true;
+
+                audio.volume = 0;
+                audio.play();
+                icon.className = "fa-solid fa-pause";
+
+                let volume = 0;
+                const fade = setInterval(() => {
+                    if (volume < 1) {
+                        volume += 0.05;
+                        audio.volume = volume;
+                    } else {
+                        clearInterval(fade);
+                    }
+                }, 200);
+            }
+        }, { once: true });
+        
+        function toggleMusic(){
+            if (audio.paused) {
+                audio.play();
+                icon.className = "fa-solid fa-pause";
+            } else {
+                audio.pause();
+                icon.className = "fa-solid fa-play"
+            }
+        }
+
+  const audioEl = document.getElementById("audio");
+
+const ctx = new AudioContext();
+const analyser = ctx.createAnalyser();
+const source = ctx.createMediaElementSource(audioEl);
+
+source.connect(analyser);
+analyser.connect(ctx.destination);
+
+analyser.fftSize = 64;
+
+const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+const bars = document.querySelectorAll(".equalizer span");
+
+function animateEQ() {
+analyser.getByteFrequencyData(dataArray);
+
+bars.forEach((bar, i) => {
+let index = i * 3 + 5;
+let value = dataArray[index];
+let height = (value / 255) * 30; 
+bar.style.height = height + "px";
+});
+analyser.smoothingTimeConstant = 0.8;
+requestAnimationFrame(animateEQ);
+}
+
+
+audioEl.addEventListener("play", () => {
+ctx.resume();
+animateEQ();
+});
+</script>
+
+
+</body>
+</html>
